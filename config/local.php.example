@@ -1,0 +1,22 @@
+<?php
+/**
+ * Üretim / ortama özel gizli bilgiler.
+ * Production / environment-specific secrets.
+ *
+ *  1. Bu dosyayı  config/local.php  olarak kopyalayın (config/local.php git ile
+ *     izlenmez / is git-ignored).
+ *  2. Sunucunuza ait gerçek değerleri girin.
+ *  3. Burada tanımladığınız her sabit, config/config.php içindeki varsayılanı ezer.
+ *
+ *  ASLA config/local.php dosyasını commit etmeyin — canlı kimlik bilgileri içerir.
+ *  NEVER commit config/local.php — it holds live credentials.
+ */
+declare(strict_types=1);
+
+define('APP_ENV', 'production');          // 'production' hataları gizler; 'development' gösterir
+
+define('DB_HOST', 'localhost');           // cPanel: genellikle 'localhost'
+define('DB_NAME', 'cpaneluser_dbname');   // cPanel ▸ MySQL Databases
+define('DB_USER', 'cpaneluser_dbuser');
+define('DB_PASS', 'guclu-bir-parola');    // güçlü bir parola / a strong password
+define('DB_CHARSET', 'utf8mb4');

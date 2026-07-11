@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Görsel yok">
+  <rect width="800" height="500" fill="#f6f8fa"/>
+  <rect x="0.5" y="0.5" width="799" height="499" fill="none" stroke="#e3e8ee"/>
+  <g fill="none" stroke="#c3cddb" stroke-width="3">
+    <rect x="320" y="190" width="160" height="120" rx="6"/>
+    <circle cx="362" cy="228" r="14"/>
+    <path d="M330 300l52-46 34 30 30-26 44 42"/>
+  </g>
+  <text x="400" y="360" font-family="system-ui, sans-serif" font-size="18" fill="#8b98a8" text-anchor="middle">
+    Görsel bulunmuyor
+  </text>
+</svg>

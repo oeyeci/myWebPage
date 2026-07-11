@@ -1,0 +1,22 @@
+# Yüklenen dosyalar hiçbir koşulda çalıştırılmaz — yalnızca statik olarak sunulur.
+# (Bir saldırgan görsel kılığında .php yüklemeyi başarsa bile çalıştıramaz.)
+
+Options -Indexes -ExecCGI
+
+# Betik uzantılarını tamamen kapat. Bu kural mod_php, PHP-FPM, suPHP ve
+# LiteSpeed dahil tüm kurulumlarda geçerlidir.
+<FilesMatch "\.(php|phtml|php[0-9]|phps|phar|pl|py|cgi|asp|aspx|jsp|sh)$">
+    Require all denied
+</FilesMatch>
+
+# mod_php yüklüyse motoru ayrıca kapat.
+# (php_flag yalnızca mod_php direktifidir; koşulsuz yazılırsa PHP-FPM'de 500 verir.)
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>

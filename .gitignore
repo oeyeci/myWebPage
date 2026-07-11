@@ -1,0 +1,35 @@
+# =====================================================================
+#  oeyecioglu — Git ignore rules
+#  Keeps secrets, personal documents, backups and runtime data out of Git.
+# =====================================================================
+
+# ---- Secrets / environment-specific config (NEVER commit) ----
+/config/local.php
+
+# ---- Backups (config, database, php.ini, etc.) ----
+*.bak
+*.bak.*
+/database/*.bak.*
+/database/*.local.sql
+
+# ---- Personal / private documents ----
+# YÖK CV çıktısı — TC kimlik numarasıyla adlandırılmış, telefon içerir.
+/27901306154_08_07_2026.pdf
+/*.pdf
+
+# ---- Uploaded media (runtime data; re-upload via admin or SFTP) ----
+# Klasör yapısı korunur (.gitkeep / .htaccess), yüklenen dosyalar hariç.
+/uploads/**
+!/uploads/
+!/uploads/.htaccess
+!/uploads/**/
+!/uploads/**/.gitkeep
+!/uploads/**/.htaccess
+
+# ---- OS / editor cruft ----
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.log

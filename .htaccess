@@ -1,0 +1,54 @@
+# =====================================================================
+#  oeyecioglu — Apache yapılandırması
+#  (Nginx kullanıyorsanız aşağıdaki kuralların karşılığını sunucu bloğuna taşıyın.)
+# =====================================================================
+
+Options -Indexes
+DirectoryIndex index.php index.html
+
+# --- Uygulama dizinlerine doğrudan HTTP erişimini engelle ---
+# (?:.*/)? sayesinde hem kök dizin hem alt dizin kurulumunda eşleşir.
+RedirectMatch 404 ^/(?:.*/)?(?:config|src|includes|database)/
+
+<FilesMatch "\.(sql|md|log|ini|json|lock|bak)$">
+    Require all denied
+</FilesMatch>
+
+# .htaccess, .git vb. gizli dosyalar
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# --- Güvenlik başlıkları ---
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+    # HTTPS'e geçtiğinizde aşağıdaki satırın başındaki # işaretini kaldırın:
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+    # PHP oturum çerezi dışında hassas yanıtları önbelleğe alma
+    <FilesMatch "\.php$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
+# --- Statik varlıklar için önbellek ---
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css            "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/jpeg          "access plus 6 months"
+    ExpiresByType image/png           "access plus 6 months"
+    ExpiresByType image/webp          "access plus 6 months"
+    ExpiresByType image/svg+xml       "access plus 6 months"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+
+# --- UTF-8 ---
+AddDefaultCharset UTF-8
